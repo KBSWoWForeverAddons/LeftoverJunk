@@ -2,11 +2,12 @@
 ## Title: Leftover Junk
 ## Notes: Adds tooltip lines telling you whether leftover quest items are safe to throw away or still needed for future quests.
 ## Author: Local
-## Version: 1.0.1
+## Version: 1.1.0
 ## X-Curse-Project-ID: 1898556
 ## IconTexture: Interface\AddOns\Leftover Junk\trash.tga
 ## OptionalDeps: QuestieDB, Questie, Baganator
 ## SavedVariables: LeftoverJunkDB
 
 Data.lua
+GeneratedQuestItems.lua
 Core.lua

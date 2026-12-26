@@ -18,5 +18,6 @@ ns.KnownKeep = {
 -- Format: [itemID] = { questID1, questID2, ... }
 ns.QuestLinkedItems = {
     [10515] = { 3454, 3463 }, -- Torch of Retribution: The Torch of Retribution & Set Them Ablaze!
+    [12815] = { 5097, 5098 }, -- Beacon Torch: All Along the Watchtowers (Alliance / Horde)
 }
 

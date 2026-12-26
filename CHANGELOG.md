@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.1.0] - 2026-12-26
+
+### Added
+- Added `GeneratedQuestItems.lua` containing **997 Quest-class items** (Alliance & Horde) extracted from `QuestieDB_Forever.toc` (`sourceItemId` and `requiredSourceItems`) whose quest links were missing from `item.relatedQuests`.
+- Added *Beacon Torch* (`12815`) for *All Along the Watchtowers* (Alliance `5097` / Horde `5098`) to `ns.QuestLinkedItems`.
+
+### Changed
+- Merged `ns.GeneratedQuestLinkedItems` into `ClassifyItem` with zero runtime scanning cost and skipped non-Quest-class items to avoid false positives on gear, trade goods, consumables, keys, bags, and recipes.
+
 ## [v1.0.1] - 2026-12-26
 
 ### Added
