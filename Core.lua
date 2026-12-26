@@ -265,7 +265,27 @@ local function ClassifyItem(itemID, tooltip, data)
     end
 
     -- 4. Check all related quests (objectives, requiredSourceItems, sourceItemId, etc.)
-    local hasRelated = type(relatedQuests) == "table" and #relatedQuests > 0
+    local extraQuests = ns.QuestLinkedItems and ns.QuestLinkedItems[itemID]
+    local combinedQuests = {}
+    local seenQuest = {}
+    if type(relatedQuests) == "table" then
+        for _, qID in ipairs(relatedQuests) do
+            if qID and qID > 0 and not seenQuest[qID] then
+                seenQuest[qID] = true
+                combinedQuests[#combinedQuests + 1] = qID
+            end
+        end
+    end
+    if type(extraQuests) == "table" then
+        for _, qID in ipairs(extraQuests) do
+            if qID and qID > 0 and not seenQuest[qID] then
+                seenQuest[qID] = true
+                combinedQuests[#combinedQuests + 1] = qID
+            end
+        end
+    end
+
+    local hasRelated = #combinedQuests > 0
     local checkedAnyFactionQuest = false
     local allRelatedCompleted = true
     local activeQuestName = nil
@@ -273,7 +293,7 @@ local function ClassifyItem(itemID, tooltip, data)
     local repeatableQuestName = nil
 
     if hasRelated then
-        for _, qID in ipairs(relatedQuests) do
+        for _, qID in ipairs(combinedQuests) do
             if qID and qID > 0 and questDB.Exists(qID) then
                 local forFaction = IsQuestForPlayerFaction(questDB, qID)
                 if forFaction then
@@ -332,7 +352,7 @@ local function ClassifyItem(itemID, tooltip, data)
             or (classID == ITEM_CLASS_PROJECTILE)
             or (classID == ITEM_CLASS_KEY)
 
-        if not isEquippable and not isSafeIgnoreClass then
+        if (isQuestClass or not isEquippable) and not isSafeIgnoreClass then
             local isReadable = TooltipHasReadableLine(tooltip, data)
             local isPoor = (itemQuality == 0)
             local isMiscJunk = (classID == ITEM_CLASS_MISC and subClassID == 0)

@@ -10,3 +10,12 @@ ns.KnownJunk = {
 -- Format: [itemID] = "optional short note"
 ns.KnownKeep = {
 }
+
+-- Items linked to quests via sourceItemId / object objectives that QuestieDB
+-- omits from item.relatedQuests. Classified as Keep until ALL listed quests
+-- for the player's faction are completed, then Junk.
+-- Format: [itemID] = { questID1, questID2, ... }
+ns.QuestLinkedItems = {
+    [10515] = { 3454, 3463 }, -- Torch of Retribution: The Torch of Retribution & Set Them Ablaze!
+}
+
