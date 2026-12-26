@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.0.1] - 2026-12-26
+
+### Added
+- Added *Ruined Tome* (`15696`) to the curated junk list.
+- Added `ns.QuestLinkedItems` support for quest items omitted from `QuestieDB`'s `relatedQuests` (starting with *Torch of Retribution* `10515` for quests `3454` and `3463`).
+
+### Fixed
+- Quest-class items (`classID == 12`) that can be equipped (such as *Torch of Retribution*) are no longer skipped by the quest-reward junk check.
+
 ## [v1.0.0] - 2026-12-23
 
 ### Added
