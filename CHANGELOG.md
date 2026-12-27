@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.2.0] - 2026-12-26
+
+### Added
+- Expanded `GeneratedQuestItems.lua` from **997** to **2,508 Quest-class items** by including `quest.objectives` item objectives from `QuestieDB_Forever.toc` (fixing leftover objective items such as *Plagueland Termites* `15043` for *A Plague Upon Thee*).
+- Automatically flag poor-quality (gray) readable lore notes with no quest links as safe to discard.
+- Added *Metzen's Letters and Notes* (`21314`) to the curated junk list.
+
 ## [v1.1.0] - 2026-12-26
 
 ### Added
