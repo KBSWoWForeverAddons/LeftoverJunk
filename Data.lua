@@ -5,6 +5,7 @@ local _, ns = ...
 ns.KnownJunk = {
     [272124] = "Lore book from 'Findings for the Explorer's League'", -- Translated Tale of I'lalai
     [15696]  = "Worthless decoy tome from Musty Tomes (Andorhal)", -- Ruined Tome
+    [21314]  = "Readable Winter Veil lore notes (no quest use)", -- Metzen's Letters and Notes
 }
 
 -- Curated items that should always be flagged as Keep (even if a database omits a quest link)

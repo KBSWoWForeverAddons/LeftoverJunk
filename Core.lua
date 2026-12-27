@@ -345,25 +345,31 @@ local function ClassifyItem(itemID, tooltip, data)
         return "junk", "Quest completed: " .. qName
     end
 
-    -- 5. Quest-rewarded item with NO startQuest, NO relatedQuests, and NOT a spell/recipe/gear/consumable/bag/tradegood
-    local hasRewards = type(questRewards) == "table" and #questRewards > 0
-    if hasRewards and not teachesSpell then
-        local isEquippable = itemEquipLoc and itemEquipLoc ~= "" and itemEquipLoc ~= "INVTYPE_NON_EQUIP"
-        local isSafeIgnoreClass = (classID == ITEM_CLASS_WEAPON)
-            or (classID == ITEM_CLASS_ARMOR)
-            or (classID == ITEM_CLASS_CONTAINER)
-            or (classID == ITEM_CLASS_QUIVER)
-            or (classID == ITEM_CLASS_CONSUMABLE)
-            or (classID == ITEM_CLASS_TRADEGOODS)
-            or (classID == ITEM_CLASS_REAGENT)
-            or (classID == ITEM_CLASS_RECIPE)
-            or (classID == ITEM_CLASS_GEM)
-            or (classID == ITEM_CLASS_PROJECTILE)
-            or (classID == ITEM_CLASS_KEY)
+    -- 5. Quest-rewarded item (or poor-quality readable note) with NO startQuest, NO relatedQuests, and NOT a spell/recipe/gear/consumable/bag/tradegood
+    local isEquippable = itemEquipLoc and itemEquipLoc ~= "" and itemEquipLoc ~= "INVTYPE_NON_EQUIP"
+    local isSafeIgnoreClass = (classID == ITEM_CLASS_WEAPON)
+        or (classID == ITEM_CLASS_ARMOR)
+        or (classID == ITEM_CLASS_CONTAINER)
+        or (classID == ITEM_CLASS_QUIVER)
+        or (classID == ITEM_CLASS_CONSUMABLE)
+        or (classID == ITEM_CLASS_TRADEGOODS)
+        or (classID == ITEM_CLASS_REAGENT)
+        or (classID == ITEM_CLASS_RECIPE)
+        or (classID == ITEM_CLASS_GEM)
+        or (classID == ITEM_CLASS_PROJECTILE)
+        or (classID == ITEM_CLASS_KEY)
 
-        if (isQuestClass or not isEquippable) and not isSafeIgnoreClass then
-            local isReadable = TooltipHasReadableLine(tooltip, data)
-            local isPoor = (itemQuality == 0)
+    if not teachesSpell and not isSafeIgnoreClass then
+        local isReadable = TooltipHasReadableLine(tooltip, data)
+        local isPoor = (itemQuality == 0)
+
+        -- Any gray (poor quality) readable lore/note item with no quest links is safe to discard
+        if isPoor and isReadable and not isEquippable then
+            return "junk", "Readable lore note (no quest use)"
+        end
+
+        local hasRewards = type(questRewards) == "table" and #questRewards > 0
+        if hasRewards and (isQuestClass or not isEquippable) then
             local isMiscJunk = (classID == ITEM_CLASS_MISC and subClassID == 0)
             if isQuestClass or isReadable or isPoor or isMiscJunk then
                 local qName = GetQuestName(questDB, questRewards[1])
