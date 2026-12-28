@@ -1,5 +1,10 @@
 # Changelog
 
+## [v1.2.1] - 2026-12-27
+
+### Added
+- Added *Faded Photograph* (`11108`) to the curated junk list.
+
 ## [v1.2.0] - 2026-12-26
 
 ### Added
