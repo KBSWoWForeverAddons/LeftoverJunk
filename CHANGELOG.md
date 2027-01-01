@@ -1,5 +1,10 @@
 # Changelog
 
+## [v1.2.2] - 2027-01-01
+
+### Added
+- Added *Memories of Valor* (`281149`) to the curated junk list with a note indicating it contains clues to where the Valor family ghosts wander (no direct quest use).
+
 ## [v1.2.1] - 2026-12-27
 
 ### Added

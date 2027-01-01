@@ -7,6 +7,7 @@ ns.KnownJunk = {
     [15696]  = "Worthless decoy tome from Musty Tomes (Andorhal)", -- Ruined Tome
     [21314]  = "Readable Winter Veil lore notes (no quest use)", -- Metzen's Letters and Notes
     [11108]  = "Flavor drop with no quest use (Linken easter egg)", -- Faded Photograph
+    [281149] = "Clues to where the Valor family ghosts wander (no direct quest use)", -- Memories of Valor
 }
 
 -- Curated items that should always be flagged as Keep (even if a database omits a quest link)
