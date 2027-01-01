@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.3.0] - 2027-01-01
+
+### Added
+- Added live tooltip checklist support (`ns.ChecklistItems`) showing missing, `[In Progress]`, and `[Done]` targets and associated quests; items stay marked **Keep** until all listed quests are completed, then switch to **Junk - safe to throw away**.
+- Added checklist tracking for *Memories of Valor* (`281149`) covering all 4 Valor Family ghosts: *Lost Knight* (*Grant's Shield* `79362`), *Lost Defender* (*Silvia's Sword* `79363`), *Lost Stalker* (*Ira's Dagger* `96137`), and *Lost Watcher* (*Merrick's Bow* `96138`).
+
+### Fixed
+- Removed *Memories of Valor* (`281149`) from `ns.KnownJunk` so its live checklist controls its **Keep** / **Junk** status instead of always flagging it as junk.
+
 ## [v1.2.2] - 2027-01-01
 
 ### Added

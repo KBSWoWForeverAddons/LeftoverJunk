@@ -221,6 +221,21 @@ local function ClassifyItem(itemID, tooltip, data)
         return "keep", (type(note) == "string" and note ~= "") and note or "Confirmed quest item"
     end
 
+    -- 2b. Checklist items (e.g., Memories of Valor: Keep until all listed quests are completed, then Junk)
+    local checklist = ns.ChecklistItems and ns.ChecklistItems[itemID]
+    if checklist and type(checklist.entries) == "table" and #checklist.entries > 0 then
+        local remaining = 0
+        for _, entry in ipairs(checklist.entries) do
+            if not IsQuestCompleted(entry.questID) then
+                remaining = remaining + 1
+            end
+        end
+        if remaining > 0 then
+            return "keep", remaining .. " left to complete"
+        end
+        return "junk", checklist.allDoneText or "All checklist quests completed"
+    end
+
     -- Instant item info (safe, never nil for valid items)
     local _, _, _, itemEquipLoc, _, classID, subClassID = GetItemInfoInstantCompat(itemID)
     local _, _, itemQuality = GetItemInfoCompat(itemID)
@@ -389,6 +404,46 @@ end
 -- Tooltip annotation
 --------------------------------------------------------------------------------
 
+local function AddChecklistLines(tooltip, checklist)
+    if not checklist or type(checklist.entries) ~= "table" then return end
+
+    local pending = {}
+    local completed = {}
+    for _, entry in ipairs(checklist.entries) do
+        if IsQuestCompleted(entry.questID) then
+            completed[#completed + 1] = entry
+        else
+            pending[#pending + 1] = entry
+        end
+    end
+
+    if #pending > 0 then
+        tooltip:AddLine("|cffffd100" .. (checklist.pendingHeader or "Still to find:") .. "|r")
+        for _, entry in ipairs(pending) do
+            local label = "  - " .. entry.name
+            if entry.questName then
+                label = label .. " (" .. entry.questName .. ")"
+            end
+            if IsOnQuest(entry.questID) then
+                tooltip:AddLine("|cffffff77" .. label .. " [In Progress]|r")
+            else
+                tooltip:AddLine("|cffff8888" .. label .. "|r")
+            end
+        end
+    end
+
+    if #completed > 0 then
+        tooltip:AddLine("|cff44ff88" .. (checklist.doneHeader or "Completed:") .. "|r")
+        for _, entry in ipairs(completed) do
+            local label = "  [Done] " .. entry.name
+            if entry.questName then
+                label = label .. " (" .. entry.questName .. ")"
+            end
+            tooltip:AddLine("|cff88cc88" .. label .. "|r")
+        end
+    end
+end
+
 local function AddAnnotation(tooltip, itemID, data)
     if not tooltip or not itemID then return end
     if TooltipAlreadyAnnotated(tooltip) then return end
@@ -416,6 +471,11 @@ local function AddAnnotation(tooltip, itemID, data)
         if db.verbose and detail then
             tooltip:AddLine("|cffcccccc  " .. detail .. "|r", 0.8, 0.8, 0.8, true)
         end
+    end
+
+    local checklist = ns.ChecklistItems and ns.ChecklistItems[itemID]
+    if checklist then
+        AddChecklistLines(tooltip, checklist)
     end
 
     tooltip:Show()
