@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.3.1] - 2027-01-01
+
+### Added
+- Added **60** missing quest-linked items to `ns.QuestLinkedItems` (**Alliance**, **Horde**, and shared) so they are marked **Keep** until their associated quest(s) are completed and **Junk - safe to throw away** afterward:
+  - **Alliance (23):** *The Story of Morgan Ladimore* (`2154`), *Translated Letter from The Embalmer* (`3248`), *Library Scrip* (`3898`), *Cleansed Timberling Heart* (`5218`), *Covert Ops Pack* (`5738`), *Case of Elunite* (`6812`), *Furen's Instructions* (`6842`), *Furen's Notes* (`6926`), *Dolanaar Delivery* (`7627`), *Flute of the Ancients* (`11445`), *Package/Bag of Empty Ooze Containers* (`11912`, `11955`), *For the Light!* (`20009`), *Inert Scourgestone* (`20612`), *Dearest Colara* letters (`21920`, `21921`, `21925`), *Scribbled I.O.U.* (`249905`), *Field Marshal's Log* (`267256`), *Arcane Censer* (`275730`), *Zizplink's Grocery List* (`276101`), *Pouch of Tomb Dust* (`278543`), and *Night Watchman's Torch* (`280612`).
+  - **Horde (15):** *Bethor's Potion* (`3251`), *Tazan's Satchel* (`7209`), *Ukor's Burden* (`7629`), *Sample of Zanzil's Altered Mixture* (`8087`), *Box of Empty Vials* (`10695`), *Bloodpetal Zapper* (`11320`), *Bundle of Hides* (`16282`), *The Horde's Hellscream* (`20010`), *Dearest Elenia* letters (`21926`, `22264`, `22265`), *Translated Tale of I'lalai* (`270312`), *Tale of I'lalai in Zandali* (`270313`), *Bloody Map* (`271745`), and *Elemental Attractor* (`281371`).
+  - **Both factions (22):** *Bath'rah's Parchment* (`6929`), *Tabetha's Instructions* (`7516`), *Bloodstained Journal* (`7668`), *Crystal Pylon User's Manual* (`11482`), *Remains of Trey Lightforge* (`13562`), *Frozen Eggs* (`13761`), *Kravel's Crate* (`14542`), *Bundle of Relics* (`15314`), *The Feast of Winter Veil* (`17735`), *The War of the Shifting Sands* (`20415`), *Narain's Special Kit* (`21042`), *Smokywood Satchel* (`21315`), *Brazier of Invocation: User's Manual* (`22344`), *Call to Arms Announcement* (`22595`), *Prismatic Shell* (`23250`), *Empty Bait Cage* (`211272`), *Spare Part* (`272977`), *Faintly Glowing Staff* (`273845`), *The Walks of Shaman* (`274483`), *Tuft of Fox Fur* (`275957`), *Explosive Runeshard* (`276145`), and *Old Key* (`287992`).
+
 ## [v1.3.0] - 2027-01-01
 
 ### Added
